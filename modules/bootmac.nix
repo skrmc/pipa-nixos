@@ -74,46 +74,5 @@
         fi
       '';
     };
-
-    "bootmac-bluetooth" = {
-      description = "Initialize Qualcomm Bluetooth MAC securely before BlueZ wakes up";
-      wantedBy = ["multi-user.target"];
-      before = ["bluetooth.service"];
-      after = ["bootmac-wlan.service"];
-
-      serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
-        Environment = "PATH=${lib.makeBinPath [pkgs.coreutils pkgs.util-linux pkgs.gnugrep pkgs.gnused pkgs.bluez pkgs.iproute2]}";
-      };
-
-      script = ''
-        echo "Pre-initializing Bluetooth hardware registers..."
-
-        ip link set dev hci0 down 2>/dev/null || hciconfig hci0 down 2>/dev/null || true
-
-        mkdir -p /mnt/persist
-        mount -o ro /dev/disk/by-partlabel/persist /mnt/persist 2>/dev/null || true
-
-        if [ -f /mnt/persist/wlan/wlan_mac.bin ]; then
-          RAW_MAC=$(grep -i "^wlan0=" /mnt/persist/wlan/wlan_mac.bin | cut -d'=' -f2 | tr -d '\t\r\n ')
-          MAC=$(echo "$RAW_MAC" | sed 's/\(..\)/\1:/g; s/:$//')
-
-          PREFIX=''${MAC%:*}
-          LAST_HEX=''${MAC##*:}
-          LAST_DEC=$((16#$LAST_HEX + 1))
-          NEW_LAST=$(printf "%02x" $((LAST_DEC % 256)))
-          BT_MAC="$PREFIX:$NEW_LAST"
-
-          echo "Baking Bluetooth MAC $BT_MAC into controller registers..."
-          btmgmt -i 0 power off >/dev/null 2>&1 || true
-          btmgmt -i 0 public-addr "$BT_MAC" >/dev/null 2>&1 || true
-          btmgmt -i 0 power on >/dev/null 2>&1 || true
-        fi
-
-        umount /mnt/persist 2>/dev/null || true
-        echo "Hardware initialization complete. Handing over to BlueZ."
-      '';
-    };
   };
 }

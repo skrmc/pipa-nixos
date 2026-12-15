@@ -34,7 +34,7 @@ Add `pipa-nixos` to your `flake.nix`:
 
 ## 🛠️ Flake Outputs
 
-- `nixosModules.hardware` provides the kernel, device tree, firmware and hardware settings. Use it to manage storage, A/B slots and the desktop in your own configuration.
+- `nixosModules.hardware` provides the kernel, device tree, firmware, audio and Bluetooth support. Use it to manage storage, A/B slots and the desktop in your own configuration.
 - `nixosModules.default` (also `nixosModules.pipa` and `nixosModules.xiaomi-pad-6`) adds the image defaults, including root filesystem resizing and boot slot marking.
 - `overlays.default`: Nixpkgs overlay providing `pipa-kernel`, `pipa-firmware`, `pipa-headers`, and `qbootctl-pipa`.
 - `packages.aarch64-linux`:
@@ -42,6 +42,14 @@ Add `pipa-nixos` to your `flake.nix`:
   - `pipa-firmware`: Xiaomi Pad 6 firmware package.
   - `pipa-headers`: Kernel headers.
   - `qbootctl-pipa`: Qualcomm A/B bootctl tool.
+
+### Audio, Bluetooth and USB
+
+Both modules enable PipeWire and Bluetooth by default. The ALSA UCM profile and WirePlumber rules configure the built-in speakers and microphones. Set `services.pipewire.enable = false;` or `hardware.bluetooth.enable = false;` to opt out of either service.
+
+When the QCA6390 controller requests a public address, a udev-triggered service reads the six factory bytes from `/bluetooth/.bt_nv.bin` on the tablet's original ext4 `persist` partition. It opens the partition read-only without mounting it. Check `journalctl -b -u pipa-bluetooth-address@hci0.service` if the controller stays unconfigured.
+
+The kernel includes drivers for USB mass storage, USB Attached SCSI (UAS) and USB Video Class (UVC) cameras.
 
 ### Build U-Boot
 

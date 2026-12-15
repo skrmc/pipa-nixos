@@ -3,6 +3,11 @@
   pkgs,
   ...
 }: {
+  imports = [
+    ./bluetooth.nix
+    ./sound.nix
+  ];
+
   nixpkgs.overlays = [
     (import ../pkgs)
   ];
@@ -46,6 +51,8 @@
   };
 
   hardware = {
+    bluetooth.enable = lib.mkDefault true;
+
     firmware = [
       pkgs.pipa-firmware
     ];
@@ -62,6 +69,7 @@
     deviceTree.name = lib.mkDefault "qcom/sm8250-xiaomi-pipa.dtb";
   };
 
+  services.pipewire.enable = lib.mkDefault true;
   powerManagement.cpuFreqGovernor = lib.mkDefault "schedutil";
 
   environment.variables = {

@@ -32,6 +32,16 @@ in
         # iwd checks for DES support at startup.
         CRYPTO_DES = module;
 
+        # QCA is a protocol inside hci_uart, not a separate module.
+        BT_HCIUART_QCA = yes;
+        # RFCOMM and BNEP must be modular with BT=m.
+        BT_RFCOMM = module;
+        BT_BNEP = module;
+
+        USB_STORAGE = module;
+        USB_UAS = module;
+        USB_VIDEO_CLASS = module;
+
         INTERCONNECT_QCOM_OSM_L3 = yes;
 
         ARCH_ACTIONS = no;

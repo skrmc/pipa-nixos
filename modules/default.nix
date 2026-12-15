@@ -6,6 +6,5 @@
     ./packages.nix
     ./qbootctl.nix
     ./quirks.nix
-    ./sound.nix
   ];
 }
