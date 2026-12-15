@@ -29,6 +29,9 @@ in
       autoModules = false;
 
       structuredExtraConfig = with lib.kernel; {
+        # iwd checks for DES support at startup.
+        CRYPTO_DES = module;
+
         INTERCONNECT_QCOM_OSM_L3 = yes;
 
         ARCH_ACTIONS = no;
