@@ -14,7 +14,7 @@ Add `pipa-nixos` to your `flake.nix`:
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    pipa-nixos.url = "github:JaxTheWolf/pipa-nixos";
+    pipa-nixos.url = "github:skrmc/pipa-nixos";
     pipa-nixos.inputs.nixpkgs.follows = "nixpkgs";
   };
 
@@ -34,7 +34,8 @@ Add `pipa-nixos` to your `flake.nix`:
 
 ## 🛠️ Flake Outputs
 
-- `nixosModules.default` (alias `nixosModules.pipa`, `nixosModules.xiaomi-pad-6`): Reusable NixOS hardware module.
+- `nixosModules.hardware` provides the kernel, device tree, firmware and hardware settings. Use it to manage storage, A/B slots and the desktop in your own configuration.
+- `nixosModules.default` (also `nixosModules.pipa` and `nixosModules.xiaomi-pad-6`) adds the image defaults, including root filesystem resizing and boot slot marking.
 - `overlays.default`: Nixpkgs overlay providing `pipa-kernel`, `pipa-firmware`, `pipa-headers`, and `qbootctl-pipa`.
 - `packages.aarch64-linux`:
   - `pipa-kernel`: The custom sm8250 pipa kernel.

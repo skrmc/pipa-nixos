@@ -87,6 +87,7 @@
 
     # NixOS Modules
     nixosModules = {
+      hardware = import ./modules/hardware.nix;
       default = import ./modules;
       pipa = self.nixosModules.default;
       xiaomi-pad-6 = self.nixosModules.default;
