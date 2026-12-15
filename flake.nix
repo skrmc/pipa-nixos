@@ -59,6 +59,7 @@
       };
     in {
       inherit (pkgs) pipa-kernel pipa-firmware pipa-headers qbootctl-pipa;
+      pipa-uboot = pkgs.callPackage ./pkgs/uboot.nix {};
       build-pipa-images = self.lib.mkBuildImages {
         inherit pkgs;
         toplevel = baseToplevel;

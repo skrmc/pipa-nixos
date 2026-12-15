@@ -42,3 +42,7 @@ Add `pipa-nixos` to your `flake.nix`:
   - `pipa-firmware`: Xiaomi Pad 6 firmware package.
   - `pipa-headers`: Kernel headers.
   - `qbootctl-pipa`: Qualcomm A/B bootctl tool.
+
+### Build U-Boot
+
+On x86_64 Linux, run `nix build .#pipa-uboot` to cross-compile the Android boot image for the Xiaomi Pad 6. The output is `result/u-boot-pipa.img`. This package is independent of normal NixOS system updates.
