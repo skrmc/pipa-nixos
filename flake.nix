@@ -58,7 +58,7 @@
         config.allowUnfree = true;
       };
     in {
-      inherit (pkgs) pipa-kernel pipa-firmware pipa-headers qbootctl-pipa;
+      inherit (pkgs) pipa-kernel pipa-firmware;
       pipa-uboot = pkgs.callPackage ./pkgs/uboot.nix {};
       build-pipa-images = self.lib.mkBuildImages {
         inherit pkgs;
@@ -66,6 +66,8 @@
       };
       build-images = self.packages.${system}.build-pipa-images;
       default = pkgs.pipa-kernel;
+    } // nixpkgs.lib.optionalAttrs (system == "aarch64-linux") {
+      inherit (pkgs) pipa-headers qbootctl-pipa;
     });
 
     # Apps
