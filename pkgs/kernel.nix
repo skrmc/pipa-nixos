@@ -88,6 +88,14 @@ in
         IP_NF_MATCH_RPFILTER = module;
         IP6_NF_MATCH_RPFILTER = module;
 
+        # sing-box TUN auto_redirect uses redirect and FIB in inet tables.
+        NFT_REDIR = module;
+        NFT_FIB_INET = module;
+
+        # Enable NFQUEUE for auto_redirect pre-matching.
+        NETFILTER_NETLINK_QUEUE = module;
+        NFT_QUEUE = module;
+
         NET_VENDOR_HISILICON = no;
         WLAN_VENDOR_ADMTEK = no;
         WLAN_VENDOR_ATMEL = no;
