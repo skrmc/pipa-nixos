@@ -14,6 +14,9 @@
 
   boot = {
     initrd = {
+      # Let the PMIC RTC set the clock before stage 2 restores the saved time.
+      kernelModules = ["rtc-pm8xxx"];
+
       availableKernelModules = [
         "panel_novatek_nt36532"
         "msm"
